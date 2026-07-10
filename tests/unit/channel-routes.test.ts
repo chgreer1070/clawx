@@ -25,6 +25,13 @@ vi.mock('electron', () => ({
 
 vi.mock('node:fs', () => ({
   cpSync: vi.fn(),
+  default: {
+    cpSync: vi.fn(),
+    existsSync: vi.fn(() => true),
+    mkdirSync: vi.fn(),
+    readFileSync: vi.fn(() => '{"version":"1.0.0"}'),
+    rmSync: vi.fn(),
+  },
   existsSync: vi.fn(() => true),
   mkdirSync: vi.fn(),
   readFileSync: vi.fn(() => '{"version":"1.0.0"}'),
